@@ -10,7 +10,7 @@ With `config.js` empty, the shop runs read-only from `catalogue.json`. The page 
 
 ## Go live
 
-1. Create a Supabase project. In SQL Editor run `supabase/schema.sql`, then `supabase/seed.sql`.
+1. Create a Supabase project. In SQL Editor run `supabase/schema.sql`, then `supabase/seed.sql`, then `supabase/subscribers.sql`.
 2. In Supabase > Authentication, turn off public sign-ups and add the owner as a user. Then in SQL Editor, with her email:
 
        insert into public.admins (user_id) select id from auth.users where email = 'her@email.com';

@@ -1,5 +1,5 @@
 import { randomBytes } from 'node:crypto';
-import { configured, json, read, insert } from './_db.js';
+import { configured, json, read, insert, subscribe } from './_db.js';
 const text = (v, max) => String(v ?? '').trim().slice(0, max);
 
 export async function POST(request) {
@@ -25,6 +25,7 @@ export async function POST(request) {
     const id = 'S' + Date.now().toString(36).toUpperCase() + randomBytes(3).toString('hex').toUpperCase();
     const total = items.reduce((s, i) => s + i.q * i.price, 0), currency = site.main?.currency || 'NGN';
     await insert('orders', id, { list: { [id]: { id, at: new Date().toISOString(), ...c, items, total, currency, status: 'New' } } });
+    if (b.news === true) await subscribe(c.email, 'checkout').catch(e => console.error(e)); // never blocks the order
     let pay = null;
     if (process.env.PAYSTACK_SECRET_KEY) {
       const r = await fetch('https://api.paystack.co/transaction/initialize', { method: 'POST', headers: { authorization: 'Bearer ' + process.env.PAYSTACK_SECRET_KEY, 'content-type': 'application/json' }, body: JSON.stringify({ email: c.email, amount: Math.round(total * 100), currency, reference: id, callback_url: new URL('/?order=' + id, request.url).href }) });

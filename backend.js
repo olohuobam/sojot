@@ -53,12 +53,27 @@
 
   // Orders go through the server, which works out prices itself.
   window.sojotOrder = async o => {
-    const r = await fetch('/api/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: o.name, email: o.email, phone: o.phone, address: o.address, note: o.note, items: o.items.map(i => ({ id: i.id, q: i.q })) }) });
+    const r = await fetch('/api/order', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name: o.name, email: o.email, phone: o.phone, address: o.address, note: o.note, news: o.news === true, items: o.items.map(i => ({ id: i.id, q: i.q })) }) });
     const d = await r.json().catch(() => ({}));
     if (!r.ok) throw new Error(d.error || 'Could not place the order. Please try again.');
     return d;
   };
   window.sojotOrder.pays = !!cfg.paystack;
+
+  // Email list
+  window.sojotNews = {
+    join: async (email, website) => {
+      const r = await fetch('/api/subscribe', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ email, website }) });
+      const d = await r.json().catch(() => ({}));
+      if (!r.ok) throw new Error(d.error || 'Could not sign you up. Please try again.');
+    },
+    list: async () => {
+      const { data, error } = await sb.from('subscribers').select('email,source,created_at').limit(10000);
+      if (error) fail(error);
+      return data.sort((a, b) => a.created_at < b.created_at ? 1 : -1);
+    },
+    remove: async email => { const { error } = await sb.from('subscribers').delete().match({ email }); if (error) fail(error); }
+  };
 
   // Staff sign in
   addEventListener('DOMContentLoaded', async () => {

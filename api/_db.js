@@ -17,3 +17,8 @@ export async function markPaid(id, amount, currency) {
   if (!r.ok) throw new Error('mark_paid ' + r.status);
   return r.json();
 }
+// Saves an email once. Joining twice is fine and changes nothing.
+export async function subscribe(email, source) {
+  const r = await fetch(base() + 'subscribers?on_conflict=email', { method: 'POST', headers: headers({ prefer: 'resolution=ignore-duplicates,return=minimal' }), body: JSON.stringify({ email: email.toLowerCase(), source }) });
+  if (!r.ok) throw new Error('subscribe ' + r.status);
+}
