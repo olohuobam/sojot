@@ -19,7 +19,15 @@
    "delivery": "Add your delivery and returns details here.",
    "storyImage2": "img/painting.jpg",
    "markTitle": "A ribbon tied into our initials",
-   "markText": "Look closely and the letters appear. Turned and repeated across a scarf, they become pattern again."
+   "markText": "Look closely and the letters appear. Turned and repeated across a scarf, they become pattern again.",
+   "packTitle": "Wrapped like a gift, every time",
+   "packText": "A burgundy box with a gold mark, a blush bag with a ribbon handle, or a tube for travelling. Each scarf is folded by hand with a thank-you card.",
+   "packImage": "img/pack-set.jpg",
+   "packImage2": "img/pack-open.jpg",
+   "packImage3": "img/pack-tube.jpg",
+   "packImage4": "img/pack-stack.jpg",
+   "vipText": "Be the first to know about new scarves and private offers.",
+   "reviews": ""
   }
  ],
  "labels": [
@@ -63,8 +71,8 @@
   {
    "id": "signature",
    "label": "odelle",
-   "name": "Sojot Signature",
-   "desc": "The Sojot ribbon mark, turned and repeated until the letters disappear into pattern. Blush ground, wine border.",
+   "name": "Signature Blush",
+   "desc": "The SOJOT mark set in a fine lattice on blush silk, framed in burgundy with the name in one corner.",
    "price": 124000,
    "was": 0,
    "stock": 8,
@@ -79,7 +87,55 @@
     "img/signature-art.jpg"
    ],
    "hidden": false,
-   "order": -1
+   "order": -1,
+   "isNew": true,
+   "best": true
+  },
+  {
+   "id": "signature-wine",
+   "label": "odelle",
+   "name": "Signature Burgundy",
+   "desc": "The SOJOT mark in blush on deep burgundy silk, framed with a blush stripe and the name in one corner.",
+   "price": 124000,
+   "was": 0,
+   "stock": 8,
+   "size": "90 × 90 cm",
+   "material": "Silk twill",
+   "care": "Hand wash cool with mild detergent. Never wring. Dry flat in the shade and iron on low from the back.",
+   "print": "img/signature-wine-art.jpg",
+   "photos": [
+    "img/signature-wine-rail.jpg",
+    "img/signature-wine-fold.jpg",
+    "img/signature-wine-float.jpg",
+    "img/signature-wine-art.jpg"
+   ],
+   "hidden": false,
+   "order": -0.9,
+   "isNew": true,
+   "best": true
+  },
+  {
+   "id": "signature-cocoa",
+   "label": "odelle",
+   "name": "Signature Cocoa",
+   "desc": "The SOJOT mark in dark cocoa on cream silk, with a bold cocoa border and the name in one corner.",
+   "price": 124000,
+   "was": 0,
+   "stock": 8,
+   "size": "90 × 90 cm",
+   "material": "Silk twill",
+   "care": "Hand wash cool with mild detergent. Never wring. Dry flat in the shade and iron on low from the back.",
+   "print": "img/signature-cocoa-art.jpg",
+   "photos": [
+    "img/signature-cocoa-rail.jpg",
+    "img/signature-cocoa-fold.jpg",
+    "img/signature-cocoa-float.jpg",
+    "img/signature-cocoa-art.jpg"
+   ],
+   "hidden": false,
+   "order": -0.8,
+   "isNew": true,
+   "best": false
   },
   {
    "id": "peony",
@@ -100,7 +156,8 @@
     "img/peony-art.jpg"
    ],
    "hidden": false,
-   "order": 0
+   "order": 0,
+   "best": true
   },
   {
    "id": "marble",
@@ -142,7 +199,8 @@
     "img/moon-art.jpg"
    ],
    "hidden": false,
-   "order": 2
+   "order": 2,
+   "best": true
   },
   {
    "id": "pearls",
