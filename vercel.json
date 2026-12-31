@@ -1,0 +1,13 @@
+{
+  "cleanUrls": true,
+  "functions": { "api/page.js": { "includeFiles": "{store.html,catalogue.json}" }, "api/sitemap.js": { "includeFiles": "catalogue.json" } },
+  "redirects": [{ "source": "/store", "destination": "/", "permanent": true }],
+  "rewrites": [
+    { "source": "/", "destination": "/api/page" },
+    { "source": "/scarf/:id", "destination": "/api/page?kind=scarf&id=:id" },
+    { "source": "/label/:id", "destination": "/api/page?kind=label&id=:id" },
+    { "source": "/sitemap.xml", "destination": "/api/sitemap" },
+    { "source": "/robots.txt", "destination": "/api/sitemap?robots=1" }
+  ],
+  "headers": [{ "source": "/(img|vendor|brand)/(.*)", "headers": [{ "key": "Cache-Control", "value": "public, max-age=604800" }] }]
+}
